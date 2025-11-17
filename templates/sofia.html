@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+    <link rel="icon" type="image/svg+xml" href="shared/favicon.ico">
+    <link rel="manifest" href="/pwa/manifest.json">
+    <title>GetThatLink - Sofia</title>
+    <link rel="stylesheet" href="css/sofi.css">
+</head>
+<body>
+    <img src="logos/logosofia.png" alt="Logo" class="logo">
+    <h1>Sofia Crepaldi</h1>
+    <p class="description">Content Creator</p>
+    <p>Ecco i miei link personali:</p>
+
+    <ul>
+        <li>
+            <a href="https://onlyfans.com/ophiees">
+                <img src="svg/onlyfans.svg" alt="OnlyFans" class="social-icon">
+                OnlyFans
+            </a>
+        </li>
+        <li>
+            <a href="https://www.instagram.com/crepaldisofia/">
+                <svg class="social-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+                Instagram
+            </a>
+        </li>
+        <li>
+            <a href="https://t.me/+kYr5s9zPdI84ODA8">
+                <img src="svg/telegram.svg" alt="Telegram" class="social-icon">
+                Telegram
+            </a>
+        </li>
+        <li>
+            <a href="https://x.com/ophiesss9706/status/1717843340564058289?s=46">
+                <img src="svg/twitter.svg" alt="Twitter" class="social-icon">
+                Twitter
+            </a>
+        </li>
+        <li>
+            <a href="https://www.vinted.it/member/55561366-ophies97">
+                <img src="svg/vinted.svg" alt="Vinted" class="social-icon">
+                Vinted
+            </a>
+        </li>
+        <li>
+            <a href="https://www.amazon.it/hz/wishlist/ls/136II8NSXXANA?ref_=wl_share">
+                <img src="svg/amazon.svg" alt="Amazon Wishlist" class="social-icon">
+                Amazon Wishlist
+            </a>
+        </li>
+        <li>
+            <a href="https://www.tiktok.com/@crepaldisofia?_r=1&_t=ZN-917Kgg3nmcw">
+                <img src="svg/tiktok.svg" alt="TikTok" class="social-icon">
+                TikTok
+            </a>
+        </li>
+    </ul>
+    <script>
+        // Attende che lo sfondo sia caricato, poi attiva l'animazione dopo 1.5 secondi
+        function initCascadeAnimation() {
+            const body = document.body;
+            
+            // Funzione per attivare l'animazione dopo 1.5 secondi dal caricamento dello sfondo
+            function startAnimation() {
+                setTimeout(() => {
+                    body.classList.add('animate-cascade');
+                }, 1500);
+            }
+            
+            // Prova a verificare se l'immagine di sfondo è caricata
+            const bgImage = new Image();
+            const bgStyle = window.getComputedStyle(body);
+            const bgImageUrl = bgStyle.backgroundImage;
+            
+            // Estrai l'URL dall'immagine di sfondo (può essere in una stringa con più gradienti)
+            const urlMatches = bgImageUrl.match(/url\(['"]?([^'"]+)['"]?\)/g);
+            if (urlMatches && urlMatches.length > 0) {
+                // Prendi l'ultimo URL (che è generalmente l'immagine di sfondo)
+                const lastUrl = urlMatches[urlMatches.length - 1];
+                const urlMatch = lastUrl.match(/url\(['"]?([^'"]+)['"]?\)/);
+                if (urlMatch && urlMatch[1]) {
+                    // Normalizza il percorso
+                    let imagePath = urlMatch[1];
+                    if (imagePath.startsWith('../')) {
+                        imagePath = imagePath.substring(3);
+                    }
+                    bgImage.src = imagePath;
+                    
+                    // Se l'immagine è già caricata (cache)
+                    if (bgImage.complete) {
+                        startAnimation();
+                    } else {
+                        bgImage.onload = startAnimation;
+                        bgImage.onerror = startAnimation; // Attiva comunque anche in caso di errore
+                    }
+                } else {
+                    startAnimation();
+                }
+            } else {
+                // Se non c'è un'immagine di sfondo, usa window.onload
+                if (document.readyState === 'complete') {
+                    startAnimation();
+                } else {
+                    window.addEventListener('load', startAnimation);
+                }
+            }
+        }
+        
+        // Inizia quando il DOM è pronto
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initCascadeAnimation);
+        } else {
+            initCascadeAnimation();
+        }
+    </script>
+    <script src="/pwa/pwa-register.js"></script>
+</body>
+</html>
