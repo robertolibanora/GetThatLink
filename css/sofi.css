@@ -19,6 +19,14 @@
 body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
     background-image: 
+        /* Vignette effect - sfocatura ai lati */
+        radial-gradient(
+            ellipse at center,
+            transparent 0%,
+            transparent 40%,
+            rgba(26, 13, 24, 0.3) 70%,
+            rgba(11, 10, 20, 0.7) 100%
+        ),
         radial-gradient(
             circle at center,
             rgba(38, 19, 27, 0.65) 0%,
@@ -31,7 +39,7 @@ body {
             rgba(215, 164, 140, 0.15) 50%,
             rgba(168, 91, 57, 0.18) 100%
         ),
-        url('../wallpapers/walpapsofi.png');
+        url('../wallpapers/wallpapsofi.jpg');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -228,6 +236,29 @@ a:hover img.social-icon {
     body {
         padding: max(15px, env(safe-area-inset-top)) max(15px, env(safe-area-inset-right)) max(15px, env(safe-area-inset-bottom)) max(15px, env(safe-area-inset-left));
         background-attachment: scroll;
+        background-size: cover;
+        /* Ottimizzazione mobile: vignette più pronunciata */
+        background-image: 
+            radial-gradient(
+                ellipse at center,
+                transparent 0%,
+                transparent 30%,
+                rgba(26, 13, 24, 0.4) 60%,
+                rgba(11, 10, 20, 0.8) 100%
+            ),
+            radial-gradient(
+                circle at center,
+                rgba(38, 19, 27, 0.65) 0%,
+                rgba(59, 30, 32, 0.6) 25%,
+                rgba(26, 13, 24, 0.65) 60%,
+                rgba(11, 10, 20, 0.7) 100%
+            ),
+            linear-gradient(to right,
+                rgba(168, 91, 57, 0.18) 0%,
+                rgba(215, 164, 140, 0.15) 50%,
+                rgba(168, 91, 57, 0.18) 100%
+            ),
+            url('../wallpapers/wallpapsofi.jpg');
     }
     
     .logo {
@@ -298,6 +329,30 @@ a:hover img.social-icon {
 @media (max-width: 480px) {
     body {
         padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+        /* Ottimizzazione performance mobile: filtro più leggero */
+        filter: contrast(90%) brightness(92%) saturate(80%);
+        /* Vignette più pronunciata su schermi piccoli */
+        background-image: 
+            radial-gradient(
+                ellipse at center,
+                transparent 0%,
+                transparent 25%,
+                rgba(26, 13, 24, 0.5) 55%,
+                rgba(11, 10, 20, 0.85) 100%
+            ),
+            radial-gradient(
+                circle at center,
+                rgba(38, 19, 27, 0.7) 0%,
+                rgba(59, 30, 32, 0.65) 25%,
+                rgba(26, 13, 24, 0.7) 60%,
+                rgba(11, 10, 20, 0.75) 100%
+            ),
+            linear-gradient(to right,
+                rgba(168, 91, 57, 0.15) 0%,
+                rgba(215, 164, 140, 0.12) 50%,
+                rgba(168, 91, 57, 0.15) 100%
+            ),
+            url('../wallpapers/wallpapsofi.jpg');
     }
     
     .logo {
